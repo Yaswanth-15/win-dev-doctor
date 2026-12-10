@@ -52,7 +52,9 @@ class LazyDockerCheck(BaseCheck):
                 category=self.category,
                 status=Status.WARN,
                 summary="lazydocker is on PATH but its version output could not be read",
-                fix_hint="Run `lazydocker --version` in a terminal to see the error, or reinstall lazydocker.",
+                fix_hint=(
+                    "Run `lazydocker --version` in a terminal to see the error, or reinstall lazydocker."
+                ),
             )
 
         return CheckResult(
