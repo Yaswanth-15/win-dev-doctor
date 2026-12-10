@@ -12,7 +12,7 @@ def _cloudflared_version() -> str | None:
     """Return the tool's version string, or None when it cannot be read."""
     try:
         proc = subprocess.run(
-            ["cloudflared", *["--version"]],
+            ["cloudflared", "--version"],
             capture_output=True,
             text=True,
             timeout=3,
@@ -60,5 +60,5 @@ class CloudflaredCheck(BaseCheck):
             name=self.name,
             category=self.category,
             status=Status.OK,
-            summary=f"{human} is installed ({version})",
+            summary=f"cloudflared is installed ({version})",
         )
