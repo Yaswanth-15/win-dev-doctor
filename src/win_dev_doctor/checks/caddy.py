@@ -60,5 +60,5 @@ class CaddyCheck(BaseCheck):
             name=self.name,
             category=self.category,
             status=Status.OK,
-            summary=f"{human} is installed ({version})",
+            summary=f"Caddy is installed ({version})",
         )
