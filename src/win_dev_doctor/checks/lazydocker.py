@@ -12,7 +12,7 @@ def _lazydocker_version() -> str | None:
     """Return the tool's version string, or None when it cannot be read."""
     try:
         proc = subprocess.run(
-            ["lazydocker", *["--version"]],
+            ["lazydocker", "--version"],
             capture_output=True,
             text=True,
             timeout=3,
@@ -60,5 +60,5 @@ class LazyDockerCheck(BaseCheck):
             name=self.name,
             category=self.category,
             status=Status.OK,
-            summary=f"{human} is installed ({version})",
+            summary=f"lazydocker is installed ({version})",
         )
