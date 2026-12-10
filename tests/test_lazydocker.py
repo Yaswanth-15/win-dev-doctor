@@ -40,7 +40,7 @@ def test_unreadable_version_warns(monkeypatch) -> None:
 def test_version_reads_first_output_line(monkeypatch) -> None:
     class Proc:
         returncode = 0
-        stdout = f"{VERSION}\\nadditional details\\n"
+        stdout = f"{VERSION}\nadditional details\n"
         stderr = ""
 
     monkeypatch.setattr(lazydocker.subprocess, "run", lambda *args, **kwargs: Proc())
