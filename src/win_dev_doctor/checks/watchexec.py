@@ -60,5 +60,5 @@ class WatchexecCheck(BaseCheck):
             name=self.name,
             category=self.category,
             status=Status.OK,
-            summary=f"{human} is installed ({version})",
+            summary=f"watchexec is installed ({version})",
         )
