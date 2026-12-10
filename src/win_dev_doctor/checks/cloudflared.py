@@ -52,7 +52,9 @@ class CloudflaredCheck(BaseCheck):
                 category=self.category,
                 status=Status.WARN,
                 summary="cloudflared is on PATH but its version output could not be read",
-                fix_hint="Run `cloudflared --version` in a terminal to see the error, or reinstall cloudflared.",
+                fix_hint=(
+                    "Run `cloudflared --version` in a terminal to see the error, or reinstall cloudflared."
+                ),
             )
 
         return CheckResult(
