@@ -12,7 +12,7 @@ def _tldr_version() -> str | None:
     """Return the tool's version string, or None when it cannot be read."""
     try:
         proc = subprocess.run(
-            ["tldr", *["--version"]],
+            ["tldr", "--version"],
             capture_output=True,
             text=True,
             timeout=3,
@@ -60,5 +60,5 @@ class TldrCheck(BaseCheck):
             name=self.name,
             category=self.category,
             status=Status.OK,
-            summary=f"{human} is installed ({version})",
+            summary=f"tldr is installed ({version})",
         )
